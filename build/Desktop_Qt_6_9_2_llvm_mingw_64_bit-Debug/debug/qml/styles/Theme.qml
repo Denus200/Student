@@ -12,6 +12,7 @@ QtObject {
     property color sidebarTextActive: "#FF3B30"
 
     property color card: "#FFFFFF"                    // карточки/панели справа
+    property color cardBorder: "#000000"                    // карточки/панели справа
     property color primary: "#FF3B30"                 // основная кнопка/акцент
     property color primaryText: "#FFFFFF"             // текст на primary-кнопке
     property color textMain: "#111111"

@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Add Icon.svg</file>
+        <file>build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Alert Icon.svg</file>
+        <file>build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Calendar Icon.svg</file>
+        <file>build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Edit Icon.svg</file>
+        <file>build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Home Icon.svg</file>
+        <file>build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Settings Icon.svg</file>
+    </qresource>
+</RCC>

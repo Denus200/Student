@@ -1,8 +1,13 @@
 <RCC>
     <qresource prefix="/">
+        <file>qml/main.qml</file>
         <file>qml/components/PrimaryButton.qml</file>
         <file>qml/components/SideNavButton.qml</file>
-        <file>qml/main.qml</file>
+        <file>qml/components/DatePicker.qml</file>
+        <file>qml/components/SecondaryButton.qml</file>
+        <file>qml/components/FormTextField.qml</file>
+        <file>qml/components/FormComboBox.qml</file>
         <file>qml/styles/Theme.qml</file>
+        <file>qml/dialogs/AddHabitDialog.qml</file>
     </qresource>
 </RCC>

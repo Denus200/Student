@@ -6,15 +6,31 @@
 #include <QList>
 #include <QVariantList>
 #include <QVariantMap>
+#include <QDate>
+#include <QMap>
+#include <QRandomGenerator>
 
-// Simple structure to represent a habit
 struct Habit {
-    QString id;        // Unique identifier (UUID or incremental)
-    QString name;      // Habit name, e.g. "Спорт"
-    QString schedule;  // Schedule type, e.g. "daily"
+    QString id;
+    QString name;
+    QString icon;
+    QString frequency;
+
+    int intervalDays;
+    int dayOfMonth;
+
+    QList<QDate> dates;
+    bool repeatWeekly;
+    QList<int> weekdays;
+
+    QString duration;
+    QDate createdAt;
+
+    QString status;
+    QMap<QString, bool> history;
 };
 
-// HabitStore manages the list of habits and persists them to JSON
+
 class HabitStore : public QObject
 {
     Q_OBJECT
@@ -23,34 +39,71 @@ class HabitStore : public QObject
 public:
     explicit HabitStore(QObject *parent = nullptr);
 
-    // Property getter - returns habits as QVariantList for QML binding
-    QVariantList habits() const;
+    enum DayState {
+        NotArrived = 0,
+        NotRequired,
+        Done,
+        Missed
+    };
+    Q_ENUM(DayState)
 
-    // Invokable methods for QML
-    Q_INVOKABLE void addHabit(const QString &name, const QString &schedule);
+    Q_INVOKABLE void addHabit(const QString &name,
+                              const QString &icon,
+                              const QString &frequency,
+                              int intervalDays,
+                              int dayOfMonth,
+                              const QVariantList &dates,
+                              bool repeatWeekly,
+                              const QVariantList &weekdays,
+                              const QString &duration,
+                              const QString &status);
     Q_INVOKABLE void removeHabit(const QString &id);
     Q_INVOKABLE void clearAll();
 
+    Q_INVOKABLE QVariantList habits() const;
+
+    Q_INVOKABLE QVariantList todayHabits() const;
+
+    Q_INVOKABLE void setDone(const QString &id, const QString &date, bool done);
+    Q_INVOKABLE bool getDone(const QString &id, const QString &date) const;
+
+    Q_INVOKABLE int dayState(const QString &id, const QString &dateIso) const;
+
+    Q_INVOKABLE QVariantList weeklyOverview(const QString &startDateIso) const;
+
+    Q_INVOKABLE QVariantList weeklyGraph(const QString &startDateIso) const;
+
+    Q_INVOKABLE QVariantMap bestHabit() const;
+
+    Q_INVOKABLE QVariantMap worstHabit() const;
+
+    Q_INVOKABLE void setStatus(const QString &id, const QString &status);
+
+    Q_INVOKABLE void renameHabit(const QString &id, const QString &newName);
+
 signals:
-    // Emitted when the habits list changes
     void habitsChanged();
 
 public slots:
-    // Load habits from JSON file
     void loadFromFile();
-
-    // Save habits to JSON file
     void saveToFile() const;
 
 private:
-    // Internal list of habits
     QList<Habit> m_habits;
-
-    // Path to JSON storage file
     QString m_storagePath;
 
-    // Helper to generate unique IDs
     QString generateId() const;
+
+    bool isPlannedForDate(const Habit &habit, const QDate &date) const;
+
+    Habit *findHabit(const QString &id);
+    const Habit *findHabitConst(const QString &id) const;
+
+    int dayStateInternal(const Habit &habit, const QDate &date) const;
+
+    int calcCurrentStreak(const Habit &habit) const;
+    int calcOverdue(const Habit &habit) const;
+    QDate lastDoneDate(const Habit &habit) const;
 };
 
-#endif // HABITSTORE_H
+#endif

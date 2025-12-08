@@ -1,6 +1,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QQuickStyle>
 #include "HabitStore.h"
 
 int main(int argc, char *argv[])
@@ -8,37 +9,37 @@ int main(int argc, char *argv[])
     // Enable high DPI scaling
     QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
 
-    // Create application
     QGuiApplication app(argc, argv);
 
-    // Set application metadata
+    // 🔥 ВОТ ГЛАВНАЯ СТРОКА — включает Material в Qt6
+    QQuickStyle::setStyle("Material");
+
+    // Metadata
     app.setOrganizationName("HabitTracker");
     app.setOrganizationDomain("habittracker.local");
     app.setApplicationName("HabitTracker");
 
-    // Create QML engine
     QQmlApplicationEngine engine;
 
-    // Create HabitStore instance
+    // === ПОДКЛЮЧАЕМ QML С ДИСКА (а не qrc) ===
+    QString qmlPath = QCoreApplication::applicationDirPath() + "/qml/main.qml";
+    QUrl mainUrl = QUrl::fromLocalFile(qmlPath);
+
+    // HabitStore
     HabitStore habitStore;
-
-    // Load habits from file
     habitStore.loadFromFile();
-
-    // Expose habitStore to QML as context property
     engine.rootContext()->setContextProperty("habitStore", &habitStore);
 
-    // Load main QML file
-    const QUrl url(QStringLiteral("qrc:/qml/main.qml"));
+    QObject::connect(
+        &engine, &QQmlApplicationEngine::objectCreated,
+        &app, [mainUrl](QObject *obj, const QUrl &objUrl) {
+            if (!obj && objUrl == mainUrl)
+                QCoreApplication::exit(-1);
+        },
+        Qt::QueuedConnection
+        );
 
-    QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,
-                     &app, [url](QObject *obj, const QUrl &objUrl) {
-                         if (!obj && url == objUrl) {
-                             QCoreApplication::exit(-1);
-                         }
-                     }, Qt::QueuedConnection);
-
-    engine.load(url);
+    engine.load(mainUrl);
 
     return app.exec();
 }

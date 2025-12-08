@@ -5,7 +5,7 @@ import "../styles"
 Button {
     id: control
 
-    Theme { id: theme }   // инстанс темы
+    Theme { id: theme }
 
     property alias iconSource: buttonIcon.source
 
@@ -50,6 +50,10 @@ Button {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onPressed: mouse.accepted = false
+
+        onPressed: function(mouse) {
+            mouse.accepted = false
+        }
     }
+
 }

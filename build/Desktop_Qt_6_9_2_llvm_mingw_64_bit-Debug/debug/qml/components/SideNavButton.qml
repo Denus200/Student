@@ -1,7 +1,7 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../styles"    // <- ВАЖНО
+import "../styles"
 
 Item {
     id: root
@@ -11,6 +11,7 @@ Item {
     property string text: ""
     property string iconSource: ""
     property bool active: false
+    property color iconColor: "black"
 
     signal clicked()
 

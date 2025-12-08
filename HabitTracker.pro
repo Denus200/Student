@@ -13,15 +13,40 @@ FORMS += \
     HabitStore.ui
 
 RESOURCES += \
-    qml.qrc \
-    qml.qrc
+    resources.qrc
 
 DISTFILES += \
-    Theme.qml \
-    components/PrimaryButton.qml \
-    components/SideNavButton.qml \
-    qml/components/PrimaryButton.qml \
-    qml/components/SideNavButton.qml \
-    qml/main.qml \
-    qml/styles/Theme.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/Card.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/DatePicker.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/FormComboBox.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/FormTextField.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/HabitCheckRow.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/HabitProgressBar.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/PrimaryButton.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/SecondaryButton.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/SideNavButton.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageAllHab/AllHabitsPage.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageAllHab/EditHabitDialog.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageAllHab/HabitListItem.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageAllHab/HabitSection.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/BestWorstHabitsCard.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/TodayHabitsList.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/TodayOverviewBlock.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/WeeklyBlock.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/WeeklySquare.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/WeeklyVisualGraph.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/dialogs/AddHabitDialog.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/dialogs/ConfirmDialog.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Add Icon.svg \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Alert Icon.svg \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Calendar Icon.svg \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Edit Icon.svg \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Home Icon.svg \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Settings Icon.svg \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Stats Icon.svg \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/grid.svg \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/list.svg \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/main.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/styles/Theme.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/styles/qmldir \
     styles/qmldir
