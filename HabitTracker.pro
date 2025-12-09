@@ -4,10 +4,12 @@ CONFIG += c++17
 
 SOURCES += \
     HabitStore.cpp \
+    SettingsStore.cpp \
     main.cpp
 
 HEADERS += \
-    HabitStore.h
+    HabitStore.h \
+    SettingsStore.h
 
 FORMS += \
     HabitStore.ui
@@ -35,6 +37,11 @@ DISTFILES += \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/WeeklyBlock.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/WeeklySquare.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/WeeklyVisualGraph.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageStatus/LineChart.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageStatus/PageStatus.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageStatus/StatusCalendar.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageStatus/StatusCards.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageStatus/StatusGraphs.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/dialogs/AddHabitDialog.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/dialogs/ConfirmDialog.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/icons/Add Icon.svg \

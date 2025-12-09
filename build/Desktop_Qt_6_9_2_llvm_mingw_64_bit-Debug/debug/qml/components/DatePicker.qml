@@ -5,6 +5,9 @@ import QtQuick.Layouts 1.15
 Item {
     id: root
 
+    // Добавляем тему
+    property var appTheme: null
+
     property var selectedDates: []
     signal datesChanged(var dates)
 
@@ -52,29 +55,22 @@ Item {
     }
 
     function isSelected(day) {
-        if (day < 1 || day > daysInMonth)
-            return false
-
+        if (day < 1 || day > daysInMonth) return false
         var d = new Date(year, month, day)
         var iso = Qt.formatDate(d, "yyyy-MM-dd")
         return selectedDates.indexOf(iso) !== -1
     }
 
     function toggleDate(day) {
-        if (day < 1 || day > daysInMonth)
-            return
-
+        if (day < 1 || day > daysInMonth) return
         var d = new Date(year, month, day)
         var iso = Qt.formatDate(d, "yyyy-MM-dd")
 
         var idx = selectedDates.indexOf(iso)
-        if (idx === -1)
-            selectedDates.push(iso)
-        else
-            selectedDates.splice(idx, 1)
+        if (idx === -1) selectedDates.push(iso)
+        else selectedDates.splice(idx, 1)
 
         selectedDates = selectedDates.slice(0)
-
         datesChanged(selectedDates)
     }
 
@@ -93,8 +89,8 @@ Item {
             Button {
                 text: "<"
                 onClicked: root.goPrevMonth()
-                implicitWidth: 40
-                implicitHeight: 28
+                implicitWidth: 40; implicitHeight: 28
+                // Стили кнопки можно тоже привязать, но пока стандартные
             }
 
             Text {
@@ -102,32 +98,29 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 font.pixelSize: 14
+                color: appTheme ? appTheme.textMain : "#000"
                 text: root.monthNames[root.month] + " " + root.year
             }
 
             Button {
                 text: ">"
                 onClicked: root.goNextMonth()
-                implicitWidth: 40
-                implicitHeight: 28
+                implicitWidth: 40; implicitHeight: 28
             }
         }
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 4
-
-            readonly property var weekDays: ["Пн","Вт","Ср","Чт","Пт","Сб","Нд"]
-
             Repeater {
-                model: weekDays.length
-
+                model: root.weekDays.length
                 Text {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     font.pixelSize: 12
                     font.bold: true
-                    text: parent.weekDays[index]
+                    color: appTheme ? appTheme.textSecondary : "#555"
+                    text: root.weekDays[index]
                 }
             }
         }
@@ -153,33 +146,34 @@ Item {
                     Layout.preferredHeight: 30
                     radius: 6
 
-                    border.color: selected ? "#FF3B30" : "#DDDDDD"
-                    color: !inMonth
-                           ? "transparent"
-                           : selected
-                               ? "#FF3B30"
-                               : hovered
-                                   ? "#FFE5E0"
-                                   : "#FFFFFF"
+                    // РАМКА: Акцентный цвет
+                    border.color: selected ?
+                                  (appTheme ? appTheme.primary : "#FF3B30") :
+                                  "#DDDDDD"
+
+                    color: !inMonth ? "transparent"
+                           : selected ? (appTheme ? appTheme.primary : "#FF3B30")
+                           : hovered ? (appTheme ? appTheme.modeActiveBackground : "#FFE5E0")
+                           : (appTheme ? appTheme.card : "#FFFFFF")
 
                     Text {
                         anchors.centerIn: parent
                         text: parent.inMonth ? parent.dayNumber : ""
                         font.pixelSize: 12
-                        color: parent.selected ? "#FFFFFF" : "#333333"
+                        // ТЕКСТ: Белый на выбранном, иначе основной
+                        color: parent.selected ?
+                               (appTheme ? appTheme.primaryText : "#FFFFFF") :
+                               (appTheme ? appTheme.textMain : "#333333")
                     }
 
                     MouseArea {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: parent.inMonth ? Qt.PointingHandCursor : Qt.ArrowCursor
-
                         onEntered: parent.hovered = true
                         onExited: parent.hovered = false
-
                         onClicked: {
-                            if (parent.inMonth)
-                                root.toggleDate(parent.dayNumber)
+                            if (parent.inMonth) root.toggleDate(parent.dayNumber)
                         }
                     }
                 }

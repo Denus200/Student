@@ -4,14 +4,19 @@ import QtQuick.Controls 2.15
 ComboBox {
     id: root
 
+    // Добавляем доступ к теме
+    property var appTheme: null
+
     implicitHeight: 44
     font.pixelSize: 14
 
     background: Rectangle {
         radius: 8
-        color: "white"
+        color: appTheme ? appTheme.card : "white"
         border.width: 1
-        border.color: root.activeFocus ? "#FF3B30" : "#000000"
+        border.color: root.activeFocus ?
+                      (appTheme ? appTheme.primary : "#FF3B30") :
+                      (appTheme ? appTheme.inputBorder : "#000000")
     }
 
     contentItem: Text {
@@ -19,7 +24,7 @@ ComboBox {
         font.pixelSize: 14
         leftPadding: 12
         verticalAlignment: Text.AlignVCenter
-        color: "#333333"
+        color: appTheme ? appTheme.textMain : "#333333"
     }
 
     delegate: ItemDelegate {
@@ -29,13 +34,16 @@ ComboBox {
         contentItem: Text {
             text: modelData
             font.pixelSize: 14
-            color: "#333333"
+            color: appTheme ? appTheme.textMain : "#333333"
             verticalAlignment: Text.AlignVCenter
             leftPadding: 12
         }
 
         background: Rectangle {
-            color: parent.highlighted ? "#FFE5E1" : (parent.hovered ? "#FFF3F1" : "white")
+            // ЛОГИКА ПОДСВЕТКИ (Hover / Highlight)
+            color: parent.highlighted ?
+                   (appTheme ? appTheme.modeActiveBackground : "#FFE5E1") :
+                   (parent.hovered ? (appTheme ? appTheme.itemHoverBackground : "#FFF3F1") : (appTheme ? appTheme.card : "white"))
         }
 
         highlighted: root.highlightedIndex === index
@@ -53,13 +61,12 @@ ComboBox {
             implicitHeight: contentHeight
             model: root.popup.visible ? root.delegateModel : null
             currentIndex: root.highlightedIndex
-
             ScrollIndicator.vertical: ScrollIndicator { }
         }
 
         background: Rectangle {
-            color: "white"
-            border.color: "#000000"
+            color: appTheme ? appTheme.card : "white"
+            border.color: appTheme ? appTheme.inputBorder : "#000000"
             border.width: 1
             radius: 6
         }

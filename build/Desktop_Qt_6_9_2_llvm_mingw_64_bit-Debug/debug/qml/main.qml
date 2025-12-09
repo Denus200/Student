@@ -4,6 +4,7 @@ import QtQuick.Layouts 1.15
 import "components"
 import "components/bigComp/PageMain"
 import "components/bigComp/PageAllHab"
+import "components/bigComp/PageStatus"
 import "styles"
 import "dialogs"
 
@@ -19,6 +20,19 @@ ApplicationWindow {
 
     property int currentPage: 0
     property bool isUltraWide: width >= 1600
+    property int currentYear: new Date().getFullYear()
+
+    ListModel {
+        id: habitModel
+    }
+
+    Component.onCompleted: {
+        habitModel.clear()
+        var arr = habitStore.habits
+        for (var i = 0; i < arr.length; i++) {
+            habitModel.append(arr[i])
+        }
+    }
 
     background: Rectangle {
         color: theme.background
@@ -343,15 +357,14 @@ ApplicationWindow {
     Component {
         id: statsPage
 
-        Item {
-            Text {
-                anchors.centerIn: parent
-                text: "Тут буде сторінка 'Статистика'"
-                font.pixelSize: 22
-                color: theme.textSecondary
-            }
+        PageStatus {
+            appTheme: theme
+            store: habitStore        // C++ HabitStore из контекста
+            habitsModel: habitModel  // твой ListModel с привычками
+            selectedYear: currentYear
         }
     }
+
 
     // Page 3: Налаштування
     Component {
