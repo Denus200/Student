@@ -6,44 +6,31 @@
 #include <QFile>
 #include <QDir>
 #include <QStandardPaths>
-#include <QDebug>
 #include <QJsonDocument>
+#include <QDebug>
 
 class SettingsStore : public QObject
 {
     Q_OBJECT
 
-    // Свойства, доступные в QML
-    Q_PROPERTY(bool animationsEnabled READ animationsEnabled WRITE setAnimationsEnabled NOTIFY settingsChanged)
-    Q_PROPERTY(bool showWarnings READ showWarnings WRITE setShowWarnings NOTIFY settingsChanged)
-    Q_PROPERTY(int themeIndex READ themeIndex WRITE setThemeIndex NOTIFY settingsChanged)
-    // 0 = Red (Default), 1 = Blue, 2 = Dark, etc.
+    Q_PROPERTY(int themeIndex READ themeIndex WRITE setThemeIndex NOTIFY themeIndexChanged)
 
 public:
     explicit SettingsStore(QObject *parent = nullptr);
 
-    bool animationsEnabled() const { return m_animationsEnabled; }
-    bool showWarnings() const { return m_showWarnings; }
-    int themeIndex() const { return m_themeIndex; }
-
-public slots:
-    void setAnimationsEnabled(bool enabled);
-    void setShowWarnings(bool enabled);
-    void setThemeIndex(int index);
+    int themeIndex() const;
+    void setThemeIndex(int newThemeIndex);
 
 signals:
-    void settingsChanged();
+    void themeIndexChanged();
 
 private:
-    void loadSettings();
-    void saveSettings();
-
     QString m_storagePath;
 
-    // Внутренние переменные
-    bool m_animationsEnabled = true;
-    bool m_showWarnings = true;
-    int m_themeIndex = 0;
+    int m_themeIndex;
+
+    void load();
+    void save();
 };
 
-#endif // SETTINGSSTORE_H
+#endif

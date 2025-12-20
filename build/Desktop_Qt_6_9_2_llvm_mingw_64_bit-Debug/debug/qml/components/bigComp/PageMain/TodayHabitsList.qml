@@ -7,15 +7,17 @@ import "../.."
 Item {
     id: root
 
+    property var appTheme: null
+
     property var habits: []
     property string dateIso: ""
 
     signal itemToggled(string id, bool done)
 
     WheelHandler {
-            id: wheelBlocker
-            acceptedDevices: PointerDevice.Mouse
-            onWheel: event.accepted = true
+        id: wheelBlocker
+        acceptedDevices: PointerDevice.Mouse
+        onWheel: (event) => { event.accepted = true }
     }
 
     ListView {
@@ -35,6 +37,8 @@ Item {
 
         delegate: HabitCheckRow {
             width: ListView.view ? ListView.view.width : parent.width
+
+            appTheme: root.appTheme
 
             habitId: modelData.id
             name: modelData.name

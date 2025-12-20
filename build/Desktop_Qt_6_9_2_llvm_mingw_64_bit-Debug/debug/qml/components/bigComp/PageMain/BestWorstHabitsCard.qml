@@ -15,7 +15,7 @@ ColumnLayout {
     Layout.fillHeight: true
     spacing: 24
 
-    //CARD 1: Ви забиваєте про
+    // CARD 1: Worst
     Card {
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -33,14 +33,12 @@ ColumnLayout {
                 Layout.preferredWidth: 60
                 Layout.preferredHeight: 60
                 radius: 8
-                color: "#E0E0E0"
+                color: root.appTheme.sidebar // или modeInactiveBackground
 
                 Text {
                     anchors.centerIn: parent
                     font.pixelSize: 28
-                    text: root.worstData.icon !== undefined
-                          ? root.worstData.icon
-                          : "😴"
+                    text: root.worstData.icon !== undefined ? root.worstData.icon : "😴"
                 }
             }
 
@@ -57,9 +55,7 @@ ColumnLayout {
 
                 Text {
                     Layout.fillWidth: true
-                    text: root.worstData.name !== undefined
-                          ? root.worstData.name
-                          : "Немає проблемних звичок"
+                    text: root.worstData.name !== undefined ? root.worstData.name : "Немає проблемних звичок"
                     font.pixelSize: 22
                     font.bold: true
                     color: root.appTheme.textMain
@@ -74,15 +70,14 @@ ColumnLayout {
                     color: root.appTheme.textSecondary
                     wrapMode: Text.WordWrap
                     text: root.worstData.name !== undefined
-                          ? "Ви вже " + root.worstData.overdueDays +
-                            " днів не виконували цю звичку"
+                          ? "Ви вже " + root.worstData.overdueDays + " днів не виконували цю звичку"
                           : "Продовжуйте в тому ж дусі!"
                 }
             }
         }
     }
 
-    //CARD 2: Найкраща звичка
+    // CARD 2: Best
     Card {
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -100,14 +95,12 @@ ColumnLayout {
                 Layout.preferredWidth: 60
                 Layout.preferredHeight: 60
                 radius: 8
-                color: "#E0E0E0"
+                color: root.appTheme.sidebar
 
                 Text {
                     anchors.centerIn: parent
                     font.pixelSize: 28
-                    text: root.bestData.icon !== undefined
-                          ? root.bestData.icon
-                          : "⭐"
+                    text: root.bestData.icon !== undefined ? root.bestData.icon : "⭐"
                 }
             }
 
@@ -124,9 +117,7 @@ ColumnLayout {
 
                 Text {
                     Layout.fillWidth: true
-                    text: root.bestData.name !== undefined
-                          ? root.bestData.name
-                          : "Поки що немає стабільної звички"
+                    text: root.bestData.name !== undefined ? root.bestData.name : "Поки що немає стабільної звички"
                     font.pixelSize: 22
                     font.bold: true
                     color: root.appTheme.textMain

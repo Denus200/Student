@@ -26,7 +26,7 @@ Card {
                 text: "Завершено за тиждень"
                 font.pixelSize: 20
                 font.weight: Font.DemiBold
-                color: appTheme.textMain
+                color: root.appTheme ? root.appTheme.textMain : "#000"
             }
 
             Item {
@@ -39,8 +39,7 @@ Card {
                 text: "?"
                 ToolTip.visible: hovered
                 ToolTip.delay: 300
-                ToolTip.text:
-                    "🟩 виконано\n🟥 пропущено\n⚪ майбутній день\n⬛ день не обов'язковий"
+                ToolTip.text: "🟩 виконано\n🟥 пропущено\n⚪ майбутній день\n⬛ день не обов'язковий"
             }
         }
 
@@ -48,7 +47,7 @@ Card {
             Layout.topMargin: 4
             Layout.bottomMargin: 20
             font.pixelSize: 12
-            color: appTheme.textSecondary
+            color: root.appTheme ? root.appTheme.textSecondary : "#555"
             text: Qt.formatDate(startDate, "dd.MM.yyyy") + " — " +
                   Qt.formatDate(endDate,   "dd.MM.yyyy")
         }
@@ -77,7 +76,7 @@ Card {
                         Text {
                             text: modelData.icon + " " + modelData.name
                             font.pixelSize: 16
-                            color: appTheme.textMain
+                            color: root.appTheme ? root.appTheme.textMain : "#000"
                             Layout.preferredWidth: root.labelWidth
                             Layout.minimumWidth:  root.labelWidth
                             Layout.maximumWidth:  root.labelWidth
@@ -95,6 +94,7 @@ Card {
                                 WeeklySquare {
                                     state: modelData.state
                                     size: root.squareSize
+                                    appTheme: root.appTheme
                                 }
                             }
                         }
@@ -105,7 +105,7 @@ Card {
                     visible: root.model.length === 0
                     text: "Немає звичок для відображення за цей тиждень"
                     font.pixelSize: 14
-                    color: appTheme.textSecondary
+                    color: root.appTheme ? root.appTheme.textSecondary : "#555"
                 }
             }
         }

@@ -15,15 +15,15 @@ Rectangle {
 
     radius: 12
 
-    property color normalColor: "#F7F7F7"
-    property color hoverColor:  "#E6E6E6"
-    property color pressedColor:"#CCCCCC"
-
     property bool hovered: false
     property bool pressed: false
 
-    color: pressed ? pressedColor
-                   : (hovered ? hoverColor : normalColor)
+    color: pressed ? (appTheme ? appTheme.modeActiveBackground : "#FFE5E2")
+         : (hovered ? (appTheme ? appTheme.itemHoverBackground : "#FFF3F1")
+                    : (appTheme ? appTheme.card : "#FFFFFF"))
+
+    border.color: appTheme ? appTheme.border : "#E0E0E0"
+    border.width: 1
 
     Behavior on color {
         ColorAnimation { duration: 120 }
@@ -54,6 +54,7 @@ Rectangle {
             width: 18
             height: 18
             fillMode: Image.PreserveAspectFit
+            opacity: 0.5 // Чуть приглушим иконку
         }
     }
 
@@ -64,33 +65,25 @@ Rectangle {
             text: "Активувати"
             visible: habit.status !== "active"
             height: visible ? implicitHeight : 0
-            onTriggered: root.statusChangeRequested(habit.id,
-                                                    "active",
-                                                    "активувати звичку")
+            onTriggered: root.statusChangeRequested(habit.id, "active", "активувати звичку")
         }
         MenuItem {
             text: "Призупинити"
             visible: habit.status !== "paused"
             height: visible ? implicitHeight : 0
-            onTriggered: root.statusChangeRequested(habit.id,
-                                                    "paused",
-                                                    "призупинити звичку")
+            onTriggered: root.statusChangeRequested(habit.id, "paused", "призупинити звичку")
         }
         MenuItem {
             text: "У чернетку"
             visible: habit.status !== "draft"
             height: visible ? implicitHeight : 0
-            onTriggered: root.statusChangeRequested(habit.id,
-                                                    "draft",
-                                                    "перенести у чернетки")
+            onTriggered: root.statusChangeRequested(habit.id, "draft", "перенести у чернетки")
         }
         MenuItem {
             text: "До архіву"
             visible: habit.status !== "archived"
             height: visible ? implicitHeight : 0
-            onTriggered: root.statusChangeRequested(habit.id,
-                                                    "archived",
-                                                    "перемістити в архів")
+            onTriggered: root.statusChangeRequested(habit.id, "archived", "перемістити в архів")
         }
     }
 

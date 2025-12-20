@@ -120,7 +120,7 @@ Card {
 
                                 height: Math.max(40, barsView.height - 80)
                                 radius: 4
-                                color: "#E0E0E0" // базовый фон столбика
+                                color: "#E0E0E0"
 
                                 property int total: modelData.done + modelData.missed
 

@@ -4,11 +4,13 @@ import QtQuick.Layouts 1.15
 Rectangle {
     id: bar
 
+    property var appTheme: null
+
     property int total: 0
     property int done: 0
 
-    property color trackColor: "#E0E0E0"
-    property color fillColor: "#FF3B30"
+    property color trackColor: appTheme ? appTheme.border : "#E0E0E0"
+    property color fillColor: appTheme ? appTheme.primary : "#FF3B30"
     property int radiusValue: 2
 
     Layout.fillWidth: true
@@ -28,5 +30,7 @@ Rectangle {
 
         color: bar.fillColor
         radius: bar.radiusValue
+
+        Behavior on width { NumberAnimation { duration: 200 } }
     }
 }

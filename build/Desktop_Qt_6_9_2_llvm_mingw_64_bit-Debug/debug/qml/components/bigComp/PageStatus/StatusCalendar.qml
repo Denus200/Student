@@ -70,8 +70,7 @@ ScrollView {
             var st = store.dayState(habitId, iso)
 
             var today = new Date()
-            var isFuture = (year > today.getFullYear()) ||
-                           (year === today.getFullYear() && date > today)
+            var isFuture = (year > today.getFullYear()) || (year === today.getFullYear() && date > today)
 
             daysArr.push({
                 type: "day",
@@ -116,22 +115,19 @@ ScrollView {
                 property var habit: modelData
                 property string habitId: habit.id
                 property string habitName: habit.name
-                property string habitIcon: habit.icon // Достаем иконку
+                property string habitIcon: habit.icon
 
                 Layout.fillWidth: true
                 Layout.maximumWidth: 1600
-
-                // ВАЖНО: Высота теперь зависит от содержимого + отступы (24 сверху + 24 снизу)
                 Layout.preferredHeight: innerColumn.implicitHeight + 48
 
                 radius: 16
-                color: "#F3F3F3"
-                border.color: "#E0E0E0"
+
+                color: appTheme ? appTheme.card : "#FFFFFF"
+                border.color: appTheme ? appTheme.border : "#E0E0E0"
                 border.width: 1
 
-                // --- АДАПТИВНАЯ МАТЕМАТИКА ---
                 property real availableWidth: card.width - 48
-                // Ограничиваем максимальный размер шага 26px, чтобы на 4к мониторах не было гигантов
                 property real stepSize: Math.min(26, availableWidth / 54)
                 property real boxSize: stepSize - 3
 
@@ -143,19 +139,17 @@ ScrollView {
                     anchors.margins: 24
                     spacing: 16
 
-                    // 1. ЗАГОЛОВОК (ИКОНКА + ИМЯ + КНОПКА)
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 10
 
-                        // --- ИКОНКА ---
                         Text {
                             text: habitIcon
                             font.pixelSize: 24
                             visible: habitIcon !== ""
+                            color: appTheme ? appTheme.textMain : "#000"
                         }
 
-                        // --- ИМЯ ---
                         Text {
                             text: habitName
                             font.pixelSize: 20
@@ -165,7 +159,6 @@ ScrollView {
                             elide: Text.ElideRight
                         }
 
-                        // --- КНОПКА ---
                         MouseArea {
                             Layout.preferredWidth: 24
                             Layout.preferredHeight: 24
@@ -176,23 +169,19 @@ ScrollView {
                                 source: "../../../icons/Edit Icon.svg"
                                 width: 20; height: 20
                                 fillMode: Image.PreserveAspectFit
+                                opacity: 0.5
                             }
                         }
                     }
 
-                    // 2. КАЛЕНДАРЬ
                     Item {
                         id: calendarContainer
                         Layout.fillWidth: true
-
-                        // Высота контейнера вычисляется динамически:
-                        // Высота месяцев (ок. 20px) + (7 строк * шаг сетки) + запас
                         implicitHeight: 25 + (7 * card.stepSize)
 
-                        // -- Дни недели слева --
                         Column {
                             x: 0
-                            y: 20 // Отступ под месяцы
+                            y: 20
                             Repeater {
                                 model: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"]
                                 Item {
@@ -202,13 +191,12 @@ ScrollView {
                                         anchors.centerIn: parent
                                         text: modelData
                                         font.pixelSize: Math.max(9, card.boxSize * 0.5)
-                                        color: "#888"
+                                        color: appTheme ? appTheme.textSecondary : "#888"
                                     }
                                 }
                             }
                         }
 
-                        // -- Месяцы сверху --
                         Repeater {
                             model: 12
                             Item {
@@ -228,12 +216,11 @@ ScrollView {
                                 Text {
                                     text: Qt.formatDate(firstDay, "MMM")
                                     font.pixelSize: 11
-                                    color: "#666"
+                                    color: appTheme ? appTheme.textSecondary : "#666"
                                 }
                             }
                         }
 
-                        // -- Сетка --
                         Grid {
                             x: 25
                             y: 20
@@ -258,16 +245,16 @@ ScrollView {
 
                                     color: {
                                         if (isPlaceholder) return "transparent"
-                                        if (st === root.stateDone) return "#4CD964"
-                                        if (st === root.stateMissed) return "#FF3B30"
-                                        if (isFut) return "#E0E0E0"
+                                        if (st === root.stateDone) return appTheme ? appTheme.success : "#4CD964"
+                                        if (st === root.stateMissed) return appTheme ? appTheme.danger : "#FF3B30"
+                                        if (isFut) return appTheme ? appTheme.border : "#E0E0E0"
                                         return "transparent"
                                     }
 
                                     border.color: {
                                         if (st === root.stateDone || st === root.stateMissed || isFut)
                                             return "transparent"
-                                        return "#D0D0D0"
+                                        return appTheme ? "#D0D0D0" : "#D0D0D0"
                                     }
                                     border.width: 1
 

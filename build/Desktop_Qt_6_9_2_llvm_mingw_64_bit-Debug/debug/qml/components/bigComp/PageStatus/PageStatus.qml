@@ -13,9 +13,8 @@ Item {
     }
 
 
-    // === Входные данные от main ===
-    property var appTheme      // передай сюда свой theme
-    property var habitsModel   // модель привычек
+    property var appTheme
+    property var habitsModel
     property int selectedYear: 2025
     property var store
 
@@ -24,7 +23,6 @@ Item {
             modeLoader.item.selectedYear = selectedYear
     }
 
-    // 0 - Карточки, 1 - Календарь, 2 - Графики
     property int mode: 0
 
     anchors.fill: parent
@@ -34,12 +32,10 @@ Item {
         anchors.margins: 24
         spacing: 16
 
-        // ----- Верхняя панель -----
         RowLayout {
             Layout.fillWidth: true
             spacing: 24
 
-            // Заголовок
             Text {
                 text: qsTr("Статистика")
                 font.pixelSize: 28
@@ -47,9 +43,8 @@ Item {
                 color: appTheme ? appTheme.textMain : "#111"
             }
 
-            Item { Layout.fillWidth: true }  // растягивает пространство
+            Item { Layout.fillWidth: true }
 
-            // --- Переключатель режимов ---
             RowLayout {
                 id: modeSwitcher
                 spacing: 8

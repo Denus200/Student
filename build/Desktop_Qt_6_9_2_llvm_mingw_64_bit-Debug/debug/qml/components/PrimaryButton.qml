@@ -50,10 +50,6 @@ Button {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-
-        onPressed: function(mouse) {
-            mouse.accepted = false
-        }
+        onPressed: function(mouse) { mouse.accepted = false }
     }
-
 }

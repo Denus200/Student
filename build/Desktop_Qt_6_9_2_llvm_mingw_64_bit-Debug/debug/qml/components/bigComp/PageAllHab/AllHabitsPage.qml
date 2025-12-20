@@ -11,10 +11,10 @@ ScrollView {
     property var appTheme
     property var allHabits: []
 
+    property bool skipConfirm: false
+
     property string pendingId: ""
     property string pendingStatus: ""
-
-    property bool dontAskAgainActive: false
     property var editingHabit: null
 
     width: parent ? parent.width : 800
@@ -28,7 +28,7 @@ ScrollView {
     }
 
     function askConfirm(id, status, label) {
-        if (dontAskAgainActive) {
+        if (root.skipConfirm) {
             habitStore.setStatus(id, status)
             return
         }
@@ -76,59 +76,33 @@ ScrollView {
             appTheme: root.appTheme
             title: "Активні звички"
             model: root.habitsByStatus("active")
-
-            onStatusChangeRequested: function(id, newStatus, actionLabel) {
-                askConfirm(id, newStatus, actionLabel)
-            }
-
-            onEditRequested: function(habit) {
-                root.openEditDialog(habit)
-            }
+            onStatusChangeRequested: function(id, s, l) { askConfirm(id, s, l) }
+            onEditRequested: function(h) { root.openEditDialog(h) }
         }
 
         HabitSection {
             appTheme: root.appTheme
             title: "Призупинені звички"
             model: root.habitsByStatus("paused")
-
-            onStatusChangeRequested: function(id, newStatus, actionLabel) {
-                askConfirm(id, newStatus, actionLabel)
-            }
-
-            onEditRequested: function(habit) {
-                root.openEditDialog(habit)
-            }
+            onStatusChangeRequested: function(id, s, l) { askConfirm(id, s, l) }
+            onEditRequested: function(h) { root.openEditDialog(h) }
         }
 
         HabitSection {
             appTheme: root.appTheme
             title: "Чернетка"
             model: root.habitsByStatus("draft")
-
-            onStatusChangeRequested: function(id, newStatus, actionLabel) {
-                askConfirm(id, newStatus, actionLabel)
-            }
-
-            onEditRequested: function(habit) {
-                root.openEditDialog(habit)
-            }
+            onStatusChangeRequested: function(id, s, l) { askConfirm(id, s, l) }
+            onEditRequested: function(h) { root.openEditDialog(h) }
         }
-
 
         HabitSection {
             appTheme: root.appTheme
             title: "Архів"
             model: root.habitsByStatus("archived")
-
-            onStatusChangeRequested: function(id, newStatus, actionLabel) {
-                askConfirm(id, newStatus, actionLabel)
-            }
-
-            onEditRequested: function(habit) {
-                root.openEditDialog(habit)
-            }
+            onStatusChangeRequested: function(id, s, l) { askConfirm(id, s, l) }
+            onEditRequested: function(h) { root.openEditDialog(h) }
         }
-
 
         Item { Layout.fillHeight: true }
     }
@@ -136,7 +110,7 @@ ScrollView {
     ConfirmDialog {
         id: confirmDialog
         onAccepted: {
-            dontAskAgainActive = dontAskChecked
+            root.skipConfirm = dontAskChecked
             habitStore.setStatus(pendingId, pendingStatus)
         }
     }
@@ -144,14 +118,13 @@ ScrollView {
     EditHabitDialog {
         id: editHabitDialog
 
-        onSaveRequested: function(id, newName, newStatus) {
-            habitStore.renameHabit(id, newName)
-            habitStore.setStatus(id, newStatus)
+        onSaveRequested: function(id, name, icon, status, freq, interval, dom, dates, repWeekly, wDays, clearHist) {
+            habitStore.updateHabitDetails(id, name, icon, status,
+                                              freq, interval, dom, dates, repWeekly, wDays, clearHist)
         }
 
         onDeleteRequested: function(id) {
             habitStore.removeHabit(id)
         }
     }
-
 }

@@ -1,58 +1,61 @@
 #include "SettingsStore.h"
 
-SettingsStore::SettingsStore(QObject *parent) : QObject(parent)
+SettingsStore::SettingsStore(QObject *parent)
+    : QObject(parent),
+    m_themeIndex(0)
 {
     QString appDataPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     QDir dir;
-    if (!dir.exists(appDataPath)) dir.mkpath(appDataPath);
+    if (!dir.exists(appDataPath)) {
+        dir.mkpath(appDataPath);
+    }
     m_storagePath = appDataPath + "/settings.json";
+    qDebug() << "SettingsStore: Path:" << m_storagePath;
 
-    loadSettings();
+    load();
 }
 
-void SettingsStore::setAnimationsEnabled(bool enabled) {
-    if (m_animationsEnabled == enabled) return;
-    m_animationsEnabled = enabled;
-    saveSettings();
-    emit settingsChanged();
-}
-
-void SettingsStore::setShowWarnings(bool enabled) {
-    if (m_showWarnings == enabled) return;
-    m_showWarnings = enabled;
-    saveSettings();
-    emit settingsChanged();
-}
-
-void SettingsStore::setThemeIndex(int index) {
-    if (m_themeIndex == index) return;
-    m_themeIndex = index;
-    saveSettings();
-    emit settingsChanged();
-}
-
-void SettingsStore::loadSettings() {
+void SettingsStore::load()
+{
     QFile file(m_storagePath);
-    if (!file.open(QIODevice::ReadOnly)) return; // Используем дефолтные, если файла нет
+    if (!file.open(QIODevice::ReadOnly)) {
+        qWarning() << "SettingsStore: No settings file found, using defaults.";
+        return;
+    }
 
-    QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
-    if (!doc.isObject()) return;
+    QByteArray data = file.readAll();
+    file.close();
 
-    QJsonObject obj = doc.object();
-    m_animationsEnabled = obj["animationsEnabled"].toBool(true);
-    m_showWarnings = obj["showWarnings"].toBool(true);
-    m_themeIndex = obj["themeIndex"].toInt(0);
+    QJsonDocument doc = QJsonDocument::fromJson(data);
+    if (doc.isNull()) return;
+
+    QJsonObject root = doc.object();
+
+    if (root.contains("themeIndex"))
+        m_themeIndex = root["themeIndex"].toInt();
 }
 
-void SettingsStore::saveSettings() {
-    QJsonObject obj;
-    obj["animationsEnabled"] = m_animationsEnabled;
-    obj["showWarnings"] = m_showWarnings;
-    obj["themeIndex"] = m_themeIndex;
+void SettingsStore::save()
+{
+    QJsonObject root;
+    root["themeIndex"] = m_themeIndex;
 
+    QJsonDocument doc(root);
     QFile file(m_storagePath);
     if (file.open(QIODevice::WriteOnly)) {
-        file.write(QJsonDocument(obj).toJson());
+        file.write(doc.toJson());
         file.close();
+        qDebug() << "SettingsStore: Saved.";
+    } else {
+        qWarning() << "SettingsStore: Could not save settings!";
     }
+}
+
+int SettingsStore::themeIndex() const { return m_themeIndex; }
+void SettingsStore::setThemeIndex(int newThemeIndex)
+{
+    if (m_themeIndex == newThemeIndex) return;
+    m_themeIndex = newThemeIndex;
+    save();
+    emit themeIndexChanged();
 }

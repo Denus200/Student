@@ -12,33 +12,25 @@ Item {
     property color gridColor: "#eeeeee"
     property color axisColor: "#888888"
 
-    // Свойство прогресса анимации (0.0 -> 1.0)
     property real animProgress: 0.0
 
-    // Анимация отрисовки
     NumberAnimation {
         id: drawAnim
         target: root
         property: "animProgress"
         from: 0.0
         to: 1.0
-        duration: 1200             // Время анимации
+        duration: 1200
         easing.type: Easing.OutQuart
     }
 
-    // === ИСПРАВЛЕНИЕ: Все обработчики в одном месте ===
-
-    // При смене данных или режима — перезапускаем анимацию
     onSeriesChanged: drawAnim.restart()
     onSmoothLinesChanged: drawAnim.restart()
 
-    // При смене подписей оси X просто перерисовываем (анимация не обязательна, но можно и restart)
     onXLabelsChanged: canvas.requestPaint()
 
-    // Если вкладка была скрыта и мы на неё перешли — проиграть анимацию
     onVisibleChanged: if(visible) drawAnim.restart()
 
-    // Главный триггер перерисовки — изменение прогресса анимации
     onAnimProgressChanged: canvas.requestPaint()
 
     Canvas {
@@ -47,7 +39,6 @@ Item {
         renderStrategy: Canvas.Threaded
         renderTarget: Canvas.Image
 
-        // Функция рисования линий
         function drawLine(ctx, points, color, smooth, limits) {
             if (points.length < 1) return;
 
@@ -60,12 +51,10 @@ Item {
             ctx.moveTo(points[0].x, points[0].y);
 
             if (!smooth || points.length < 3) {
-                // ЛОМАНАЯ
                 for (var i = 1; i < points.length; i++) {
                     ctx.lineTo(points[i].x, points[i].y);
                 }
             } else {
-                // ПЛАВНАЯ (Cubic Bezier)
                 for (var i = 0; i < points.length - 1; i++) {
                     var p0 = (i > 0) ? points[i - 1] : points[0];
                     var p1 = points[i];
@@ -108,7 +97,6 @@ Item {
 
             if (chartWidth <= 0 || chartHeight <= 0) return;
 
-            // 1. СЕТКА И ОСИ
             ctx.strokeStyle = gridColor;
             ctx.lineWidth = 1;
             ctx.fillStyle = axisColor;
@@ -143,12 +131,10 @@ Item {
                 }
             }
 
-            // 2. ЛИНИИ С МАСКОЙ АНИМАЦИИ
             if (!series || series.length === 0) return;
 
             ctx.save();
             ctx.beginPath();
-            // Маска открывается слева направо
             ctx.rect(0, 0, paddingLeft + (chartWidth * root.animProgress), h);
             ctx.clip();
 

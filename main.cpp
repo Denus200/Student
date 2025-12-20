@@ -3,6 +3,7 @@
 #include <QQmlContext>
 #include <QQuickStyle>
 #include "HabitStore.h"
+#include "SettingsStore.h"
 
 int main(int argc, char *argv[])
 {
@@ -21,9 +22,13 @@ int main(int argc, char *argv[])
     QString qmlPath = QCoreApplication::applicationDirPath() + "/qml/main.qml";
     QUrl mainUrl = QUrl::fromLocalFile(qmlPath);
 
+    SettingsStore settingsStore;
+    engine.rootContext()->setContextProperty("settingsStore", &settingsStore);
+
     HabitStore habitStore;
     habitStore.loadFromFile();
     engine.rootContext()->setContextProperty("habitStore", &habitStore);
+
 
     QObject::connect(
         &engine, &QQmlApplicationEngine::objectCreated,

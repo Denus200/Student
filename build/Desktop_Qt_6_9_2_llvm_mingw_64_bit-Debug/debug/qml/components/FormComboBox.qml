@@ -4,7 +4,6 @@ import QtQuick.Controls 2.15
 ComboBox {
     id: root
 
-    // Добавляем доступ к теме
     property var appTheme: null
 
     implicitHeight: 44
@@ -40,7 +39,6 @@ ComboBox {
         }
 
         background: Rectangle {
-            // ЛОГИКА ПОДСВЕТКИ (Hover / Highlight)
             color: parent.highlighted ?
                    (appTheme ? appTheme.modeActiveBackground : "#FFE5E1") :
                    (parent.hovered ? (appTheme ? appTheme.itemHoverBackground : "#FFF3F1") : (appTheme ? appTheme.card : "white"))

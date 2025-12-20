@@ -4,7 +4,6 @@ import QtQuick.Controls 2.15
 Item {
     id: root
 
-    // Добавляем доступ к теме
     property var appTheme: null
 
     property alias text: input.text
@@ -21,11 +20,9 @@ Item {
         anchors.fill: parent
         radius: root.radius
 
-        // ФОН: Если есть тема, берем из неё, иначе белый
         color: appTheme ? appTheme.card : "white"
 
         border.width: 1
-        // РАМКА: Активная — primary, неактивная — inputBorder
         border.color: input.activeFocus ?
                       (appTheme ? appTheme.primary : "#FF3B30") :
                       (appTheme ? appTheme.inputBorder : "#000000")
@@ -40,7 +37,6 @@ Item {
         verticalAlignment: Text.AlignVCenter
         horizontalAlignment: Text.AlignHCenter
 
-        // ЦВЕТ ПЛЕЙСХОЛДЕРА
         color: appTheme ? appTheme.textPlaceholder : "#999999"
 
         visible: input.text.length === 0 && !input.activeFocus
@@ -53,7 +49,6 @@ Item {
         anchors.rightMargin: root.padding
         font.pixelSize: root.fontSize
 
-        // ЦВЕТ ТЕКСТА
         color: appTheme ? appTheme.textMain : "#000000"
 
         background: null

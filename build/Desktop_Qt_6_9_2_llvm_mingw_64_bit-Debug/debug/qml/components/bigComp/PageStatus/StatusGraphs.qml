@@ -12,41 +12,39 @@ Item {
     property int selectedYear: 2025
     property var habitStore
 
-    // 0 - ломаная, 1 - сглаженная (по умолчанию плавная)
     property int lineMode: 1
 
     property var selectedHabitIndices: []
     property var chartLabels: []
     property var chartSeries: []
 
-    readonly property var graphColors: ["#66BB6A", "#EF5350", "#42A5F5", "#FFA726", "#AB47BC", "#26C6DA", "#8D6E63", "#78909C"]
+    readonly property var graphColors: appTheme ? appTheme.graphColors : ["#66BB6A", "#EF5350", "#42A5F5", "#FFA726", "#AB47BC", "#26C6DA", "#8D6E63", "#78909C"]
 
     onHabitStoreChanged: rebuildChart()
     onSelectedYearChanged: rebuildChart()
     onSelectedHabitIndicesChanged: rebuildChart()
-    onLineModeChanged: rebuildChart() // Пересчитываем при смене режима (не обязательно, но надежно)
+    onLineModeChanged: rebuildChart()
 
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 24
         spacing: 16
 
-        // === ВЕРХНЯЯ ПАНЕЛЬ ===
         RowLayout {
             Layout.fillWidth: true
             spacing: 16
 
-            // 1. КНОПКА "ОБРАТИ ЗВИЧКИ"
             Button {
                 id: selectHabitsBtn
                 text: "Обрати звички (" + root.selectedHabitIndices.length + ")"
 
                 background: Rectangle {
                     radius: 12
-                    color: "#FFFFFF"
-                    border.color: "#E0E0E0"
+                    color: appTheme ? appTheme.card : "#FFFFFF"
+                    border.color: appTheme ? appTheme.border : "#E0E0E0"
                     border.width: 1
                 }
+
                 contentItem: RowLayout {
                     spacing: 8
                     Image {
@@ -67,64 +65,63 @@ Item {
                 onClicked: habitsPopup.open()
             }
 
-            Item { Layout.fillWidth: true } // Распорка по центру
+            Item { Layout.fillWidth: true }
 
-            // 2. ПЕРЕКЛЮЧАТЕЛЬ "ПЛАВНОСТЬ" (Перенесли сюда)
             RowLayout {
                 spacing: 8
                 Text {
                     text: "Вигляд:"
-                    color: "#888"
+                    color: appTheme ? appTheme.textSecondary : "#888"
                     font.pixelSize: 13
                 }
 
                 Rectangle {
                     width: 70; height: 32; radius: 8
-                    color: root.lineMode === 0 ? "#E0E0E0" : "transparent"
-                    border.color: "#CCCCCC"
+                    color: root.lineMode === 0 ? (appTheme ? appTheme.modeActiveBackground : "#E0E0E0") : "transparent"
+                    border.color: appTheme ? appTheme.border : "#CCCCCC"
                     border.width: root.lineMode === 0 ? 0 : 1
 
                     Text {
                         anchors.centerIn: parent
                         text: "Ламана"
                         font.pixelSize: 12
-                        color: "#333"
+                        color: root.lineMode === 0 && appTheme ? appTheme.primary : (appTheme ? appTheme.textMain : "#333")
+                        font.bold: root.lineMode === 0
                     }
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.lineMode = 0 }
                 }
 
                 Rectangle {
                     width: 70; height: 32; radius: 8
-                    color: root.lineMode === 1 ? "#E0E0E0" : "transparent"
-                    border.color: "#CCCCCC"
+                    color: root.lineMode === 1 ? (appTheme ? appTheme.modeActiveBackground : "#E0E0E0") : "transparent"
+                    border.color: appTheme ? appTheme.border : "#CCCCCC"
                     border.width: root.lineMode === 1 ? 0 : 1
 
                     Text {
                         anchors.centerIn: parent
                         text: "Плавна"
                         font.pixelSize: 12
-                        color: "#333"
+                        color: root.lineMode === 1 && appTheme ? appTheme.primary : (appTheme ? appTheme.textMain : "#333")
+                        font.bold: root.lineMode === 1
                     }
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.lineMode = 1 }
                 }
             }
         }
 
-        // === ПОЛЕ ГРАФИКА ===
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            color: "#FFFFFF"
+            color: appTheme ? appTheme.card : "#FFFFFF"
             radius: 16
-            border.color: "#E0E0E0"
+            border.color: appTheme ? appTheme.border : "#E0E0E0"
             border.width: 1
 
-            // Заглушка, если пусто
             Text {
                 anchors.centerIn: parent
                 text: "Оберіть звички для відображення"
                 visible: chartSeries.length === 0
-                color: "#999"
+                color: appTheme ? appTheme.textPlaceholder : "#999"
                 font.pixelSize: 16
             }
 
@@ -136,12 +133,11 @@ Item {
                 xLabels: chartLabels
                 smoothLines: root.lineMode === 1
 
-                gridColor: "#F5F5F5"
-                axisColor: "#9E9E9E"
+                gridColor: appTheme ? appTheme.border : "#F5F5F5"
+                axisColor: appTheme ? appTheme.textSecondary : "#9E9E9E"
             }
         }
 
-        // === ЛЕГЕНДА (снизу) ===
         Flow {
             Layout.fillWidth: true
             spacing: 16
@@ -170,7 +166,6 @@ Item {
         }
     }
 
-    // === POPUP ВЫБОРА ===
     Popup {
         id: habitsPopup
         parent: Overlay.overlay
@@ -184,8 +179,8 @@ Item {
 
         background: Rectangle {
             radius: 12
-            color: "#FFFFFF"
-            border.color: "#E0E0E0"
+            color: appTheme ? appTheme.card : "#FFFFFF"
+            border.color: appTheme ? appTheme.border : "#E0E0E0"
             border.width: 1
             layer.enabled: true
         }
@@ -199,7 +194,7 @@ Item {
                 text: "Відображати на графіку:"
                 font.bold: true
                 font.pixelSize: 16
-                color: "#333"
+                color: appTheme ? appTheme.textMain : "#333"
             }
 
             ListView {
@@ -220,8 +215,8 @@ Item {
                         spacing: 12
                         Rectangle {
                             width: 18; height: 18; radius: 4
-                            border.color: isSelected ? (appTheme?appTheme.primary:"#4CD964") : "#CCC"
-                            color: isSelected ? (appTheme?appTheme.primary:"#4CD964") : "transparent"
+                            border.color: isSelected ? (appTheme ? appTheme.primary : "#4CD964") : (appTheme ? appTheme.textPlaceholder : "#CCC")
+                            color: isSelected ? (appTheme ? appTheme.primary : "#4CD964") : "transparent"
                             Text {
                                 anchors.centerIn: parent
                                 text: "✓"
@@ -238,7 +233,7 @@ Item {
                             text: modelData.name
                             Layout.fillWidth: true
                             elide: Text.ElideRight
-                            color: "#333"
+                            color: appTheme ? appTheme.textMain : "#333"
                         }
                     }
 
@@ -262,19 +257,29 @@ Item {
             Button {
                 text: "Закрити"
                 Layout.alignment: Qt.AlignRight
+
+                background: Rectangle {
+                    radius: 8
+                    color: "transparent"
+                }
+                contentItem: Text {
+                    text: parent.text
+                    color: appTheme ? appTheme.primary : "blue"
+                    font.bold: true
+                    horizontalAlignment: Text.AlignRight
+                }
+
                 onClicked: habitsPopup.close()
             }
         }
     }
 
-    // === ЛОГИКА (Только Месяцы) ===
     function rebuildChart() {
         if (!habitStore || !habitStore.habits) return
         var allHabits = habitStore.habits
 
         var year = selectedYear
 
-        // ЖЕСТКО ЗАДАЕМ МЕСЯЦЫ
         var labels = ["Січ", "Лют", "Бер", "Кві", "Тра", "Чер", "Лип", "Сер", "Вер", "Жов", "Лис", "Гру"]
         var ranges = []
 
@@ -299,10 +304,7 @@ Item {
             for (var r = 0; r < ranges.length; r++) {
                 var range = ranges[r]
 
-                // Если месяц полностью в будущем
                 if (range.start > today && year >= today.getFullYear()) {
-                     // Можно либо прервать линию, либо ставить 0.
-                     // Если просто continue, точка не добавится, и график нарисуется до последней известной точки.
                      continue
                 }
 
@@ -314,7 +316,6 @@ Item {
                     var iso = Qt.formatDate(iter, "yyyy-MM-dd")
                     var state = habitStore.dayState(habit.id, iso)
 
-                    // 2 = Done, 3 = Missed
                     if (state === 2 || state === 3) {
                         totalPlanned++
                         if (state === 2) totalDone++
@@ -325,15 +326,13 @@ Item {
                 if (totalPlanned > 0) {
                     vals.push(Math.round((totalDone / totalPlanned) * 100))
                 } else {
-                    // Если в месяце не было запланировано ни одного раза (например, привычка создана позже)
-                    // Ставим 0, чтобы линия шла по низу
                     vals.push(0)
                 }
             }
 
             newSeries.push({
                 label: habit.name,
-                color: root.graphColors[hIndex % root.graphColors.length],
+                color: root.graphColors[hIndex % root.graphColors.length], // Используем массив из theme
                 values: vals
             })
         }

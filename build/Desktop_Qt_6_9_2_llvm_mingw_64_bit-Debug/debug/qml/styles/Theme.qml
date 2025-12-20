@@ -3,86 +3,95 @@ import QtQuick 2.15
 QtObject {
     id: theme
 
-    // =========================================================
-    //    1. ГЛОБАЛЬНЫЕ НАСТРОЙКИ (БУДУЩИЕ ПЕРЕКЛЮЧАТЕЛИ)
-    // =========================================================
-    // Эти переменные мы потом привяжем к C++ SettingsStore
+    property int currentThemeIndex: settingsStore ? settingsStore.themeIndex : 0
     property bool enableAnimations: true
     property bool confirmDelete: true
 
-    // 0 = Стандарт (Красный), 1 = Океан, 2 = Темная и т.д.
-    property int currentThemeIndex: 0
-
-
-    // =========================================================
-    //    2. ОСНОВНЫЕ ЦВЕТА ИНТЕРФЕЙСА
-    // =========================================================
-
-    // Фоны
-    property color background: "#F5F5F5"           // Общий фон приложения
-    property color card: "#FFFFFF"                 // Фон карточек и панелей
-
-    // Боковое меню (Sidebar)
-    property color sidebar: "#D9D9D9"
-    property color sidebarHover: "#C0C0C0"
-    property color sidebarActiveBackground: "#FFFFFF"
-    property color sidebarText: "#111111"
-    property color sidebarTextActive: "#FF3B30"
-
-    // Акцентный цвет (Кнопки, активные поля, иконки)
-    property color primary: "#FF3B30"
-    property color primaryText: "#FFFFFF"
-
-    // Тексты
-    property color textMain: "#111111"             // Заголовки, основной текст
-    property color textSecondary: "#555555"        // Подписи, неактивный текст
-    property color textPlaceholder: "#999999"      // Плейсхолдеры в полях ввода
-
-    // Рамки и разделители
-    property color border: "#E0E0E0"               // Легкие разделители
-    property color cardBorder: "#000000"           // Контур карточек (как сейчас)
-    property color inputBorder: "#000000"          // Контур полей ввода (неактивный)
-    property color inputBorderActive: "#FF3B30"    // Контур полей ввода (активный)
-
-    // Элементы управления (Табы, фильтры, наведение)
-    property color modeActiveBackground: "#FFE5E2" // Бледно-красный фон (выбрано)
-    property color modeActiveBorder: "transparent"
-    property color modeInactiveBackground: "transparent"
-    property color modeInactiveBorder: "#E0E0E0"
-    property color modeIconActive: "#FF3B30"
-    property color modeIconInactive: "#555555"
-
-    // Hover эффекты для списков
-    property color itemHoverBackground: "#FFF3F1"  // Легкий красный оттенок при наведении
-
-
-    // =========================================================
-    //    3. ПАЛИТРА ДЛЯ ГРАФИКОВ (ЧТОБЫ НЕ ХАРДКОДИТЬ)
-    // =========================================================
-    property var graphColors: [
-        "#66BB6A", // Зеленый
-        "#EF5350", // Красный
-        "#42A5F5", // Синий
-        "#FFA726", // Оранжевый
-        "#AB47BC", // Фиолетовый
-        "#26C6DA", // Бирюзовый
-        "#8D6E63", // Коричневый
-        "#78909C"  // Серый
+    property var themes: [
+        { // 0: Стандарт
+            primary: "#FF3B30", bg: "#F5F5F5", sidebar: "#E0E0E0",
+            hover: "#FFE5E2", active: "#FFCDC9", text: "#111111"
+        },
+        { // 1: Океан
+            primary: "#42A5F5", bg: "#F0F8FF", sidebar: "#E3F2FD",
+            hover: "#E3F2FD", active: "#BBDEFB", text: "#0D1B2A"
+        },
+        { // 2: Ліс
+            primary: "#4CAF50", bg: "#F1F8E9", sidebar: "#E8F5E9",
+            hover: "#E8F5E9", active: "#C8E6C9", text: "#1B5E20"
+        },
+        { // 3: Захід
+            primary: "#FF9800", bg: "#FFF3E0", sidebar: "#FFE0B2",
+            hover: "#FFF3E0", active: "#FFCC80", text: "#E65100"
+        },
+        { // 4: Магія
+            primary: "#9C27B0", bg: "#F3E5F5", sidebar: "#E1BEE7",
+            hover: "#F3E5F5", active: "#CE93D8", text: "#4A148C"
+        },
+        { // 5: Лимон
+            primary: "#FBC02D", bg: "#FFFDE7", sidebar: "#FFF9C4",
+            hover: "#FFF9C4", active: "#FFF59D", text: "#F57F17"
+        }
     ]
 
+    readonly property var current: themes[currentThemeIndex] || themes[0]
 
-    // =========================================================
-    //    4. РАЗМЕРЫ И ОТСТУПЫ (METRICS)
-    // =========================================================
+    property color primary: current.primary
+    property color primaryText: "#FFFFFF"
+    property color primaryCheck: current.primary
+
+    property color background: current.bg
+    property color card: "#FFFFFF"
+    property color border: "#E0E0E0"
+    property color cardBorder: "#E0E0E0"
+
+    property color sidebar: current.sidebar
+    property color sidebarHover: Qt.darker(sidebar, 1.05)
+    property color sidebarActiveBackground: "#FFFFFF"
+
+    property color sidebarText: "#444444"
+    property color sidebarTextActive: primary
+
+
+    property color textMain: "#111111"
+    property color textSecondary: "#555555"
+    property color textPlaceholder: "#999999"
+
+
+    property color inputBorder: textSecondary
+    property color inputBorderActive: primary
+
+
+    property color itemHoverBackground: current.hover
+    property color modeActiveBackground: current.active
+
+    property color modeActiveBorder: "transparent"
+    property color modeInactiveBackground: "transparent"
+    property color modeInactiveBorder: border
+
+    property color modeIconActive: primary
+    property color modeIconInactive: textSecondary
+
+
+    property color danger: "#FF3B30"
+    property color success: "#66BB6A"
+
+    property var graphColors: [
+        primary,
+        "#66BB6A", // Green
+        "#EF5350", // Red
+        "#AB47BC", // Purple
+        "#26C6DA", // Cyan
+        "#FFA726", // Orange
+        "#8D6E63", // Brown
+        "#78909C"  // Blue Grey
+    ]
+
     property int radiusCard: 16
     property int radiusButton: 20
     property int padding: 16
     property int sidebarWidth: 230
 
-
-    // =========================================================
-    //    5. ШРИФТЫ
-    // =========================================================
     property string fontFamily: "Inter, Roboto, Segoe UI"
     property int fontTitle: 22
     property int fontSubtitle: 18

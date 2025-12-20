@@ -73,8 +73,11 @@ template <> constexpr inline auto HabitStore::qt_create_metaobjectdata<qt_meta_t
         "QVariantMap",
         "worstHabit",
         "setStatus",
-        "renameHabit",
+        "updateHabitDetails",
         "newName",
+        "newIcon",
+        "newStatus",
+        "clearHistory",
         "DayState",
         "NotArrived",
         "NotRequired",
@@ -133,9 +136,11 @@ template <> constexpr inline auto HabitStore::qt_create_metaobjectdata<qt_meta_t
         QtMocHelpers::MethodData<void(const QString &, const QString &)>(34, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::QString, 18 }, { QMetaType::QString, 16 },
         }}),
-        // Method 'renameHabit'
-        QtMocHelpers::MethodData<void(const QString &, const QString &)>(35, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 18 }, { QMetaType::QString, 36 },
+        // Method 'updateHabitDetails'
+        QtMocHelpers::MethodData<void(const QString &, const QString &, const QString &, const QString &, const QString &, int, int, const QVariantList &, bool, const QVariantList &, bool)>(35, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 18 }, { QMetaType::QString, 36 }, { QMetaType::QString, 37 }, { QMetaType::QString, 38 },
+            { QMetaType::QString, 8 }, { QMetaType::Int, 9 }, { QMetaType::Int, 10 }, { 0x80000000 | 11, 12 },
+            { QMetaType::Bool, 13 }, { 0x80000000 | 11, 14 }, { QMetaType::Bool, 39 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
@@ -144,11 +149,11 @@ template <> constexpr inline auto HabitStore::qt_create_metaobjectdata<qt_meta_t
     };
     QtMocHelpers::UintData qt_enums {
         // enum 'DayState'
-        QtMocHelpers::EnumData<enum DayState>(37, 37, QMC::EnumFlags{}).add({
-            {   38, DayState::NotArrived },
-            {   39, DayState::NotRequired },
-            {   40, DayState::Done },
-            {   41, DayState::Missed },
+        QtMocHelpers::EnumData<enum DayState>(40, 40, QMC::EnumFlags{}).add({
+            {   41, DayState::NotArrived },
+            {   42, DayState::NotRequired },
+            {   43, DayState::Done },
+            {   44, DayState::Missed },
         }),
     };
     return QtMocHelpers::metaObjectData<HabitStore, qt_meta_tag_ZN10HabitStoreE_t>(QMC::MetaObjectFlag{}, qt_stringData,
@@ -193,7 +198,7 @@ void HabitStore::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 14: { QVariantMap _r = _t->worstHabit();
             if (_a[0]) *reinterpret_cast< QVariantMap*>(_a[0]) = std::move(_r); }  break;
         case 15: _t->setStatus((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2]))); break;
-        case 16: _t->renameHabit((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2]))); break;
+        case 16: _t->updateHabitDetails((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[4])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[5])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[6])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[7])),(*reinterpret_cast< std::add_pointer_t<QVariantList>>(_a[8])),(*reinterpret_cast< std::add_pointer_t<bool>>(_a[9])),(*reinterpret_cast< std::add_pointer_t<QVariantList>>(_a[10])),(*reinterpret_cast< std::add_pointer_t<bool>>(_a[11]))); break;
         default: ;
         }
     }

@@ -2,6 +2,8 @@ QT += core gui quick qml quickcontrols2
 
 CONFIG += c++17
 
+win32: RC_ICONS = $$PWD/app_icon.ico
+
 SOURCES += \
     HabitStore.cpp \
     SettingsStore.cpp \
@@ -15,7 +17,7 @@ FORMS += \
     HabitStore.ui
 
 RESOURCES += \
-    resources.qrc
+    resourse.qrc
 
 DISTFILES += \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/Card.qml \
@@ -27,16 +29,21 @@ DISTFILES += \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/PrimaryButton.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/SecondaryButton.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/SideNavButton.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageAbout/PageAbout.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageAllHab/AllHabitsPage.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageAllHab/EditHabitDialog.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageAllHab/HabitListItem.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageAllHab/HabitSection.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/BestWorstHabitsCard.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/QuoteBlock.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/TodayHabitsList.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/TodayOverviewBlock.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/WeeklyBlock.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/WeeklySquare.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageMain/WeeklyVisualGraph.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageSettings/PageSettings \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageSettings/PageSettings.qml \
+    build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageSettings/ThemeSelector.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageStatus/LineChart.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageStatus/PageStatus.qml \
     build/Desktop_Qt_6_9_2_llvm_mingw_64_bit-Debug/debug/qml/components/bigComp/PageStatus/StatusCalendar.qml \

@@ -2,6 +2,9 @@ import QtQuick 2.15
 
 Rectangle {
     id: root
+
+    property var appTheme: null
+
     radius: 6
 
     property int state: 0
@@ -15,11 +18,14 @@ Rectangle {
 
     color: {
         switch (state) {
-        case 2:  return "#4BB543";
-        case 3:  return "#EB3B5A";
-        case 0:  return "#C6CBD4";
-        case 1:  return "#2F3542";
-        default: return "#C6CBD4";
+        case 2:  return "#4CAF50";
+        case 3:  return "#F44336";
+
+        case 0:  return appTheme ? appTheme.border : "#E0E0E0";
+
+        case 1:  return appTheme ? appTheme.textSecondary : "#555555";
+
+        default: return appTheme ? appTheme.border : "#E0E0E0";
         }
     }
 

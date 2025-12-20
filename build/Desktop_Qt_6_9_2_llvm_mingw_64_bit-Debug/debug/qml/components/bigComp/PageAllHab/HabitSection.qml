@@ -40,6 +40,7 @@ Item {
                     font.pixelSize: 12
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
+                    color: appTheme ? appTheme.textSecondary : "#555"
                 }
             }
 

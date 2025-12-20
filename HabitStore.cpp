@@ -55,6 +55,12 @@ QVariantList HabitStore::habits() const
         habitMap["createdAt"] = habit.createdAt.toString(Qt::ISODate);
         habitMap["status"] = habit.status;
 
+        QVariantMap historyMap;
+        for (auto it = habit.history.begin(); it != habit.history.end(); ++it) {
+            historyMap[it.key()] = it.value();
+        }
+        habitMap["history"] = historyMap;
+
         result.append(habitMap);
     }
 
@@ -374,12 +380,11 @@ bool HabitStore::isPlannedForDate(const Habit &habit, const QDate &date) const
     }
 
     if (habit.frequency == "custom") {
-        // по списку дат
         if (habit.dates.contains(date))
             return true;
 
         if (habit.repeatWeekly) {
-            int dow = date.dayOfWeek(); // 1=Mon..7=Sun
+            int dow = date.dayOfWeek();
             if (habit.weekdays.contains(dow))
                 return true;
         }
@@ -704,18 +709,54 @@ QVariantMap HabitStore::worstHabit() const
     return result;
 }
 
-void HabitStore::renameHabit(const QString &id, const QString &newName)
+void HabitStore::updateHabitDetails(const QString &id,
+                                    const QString &newName,
+                                    const QString &newIcon,
+                                    const QString &newStatus,
+                                    const QString &frequency,
+                                    int intervalDays,
+                                    int dayOfMonth,
+                                    const QVariantList &dates,
+                                    bool repeatWeekly,
+                                    const QVariantList &weekdays,
+                                    bool clearHistory)
 {
     for (Habit &habit : m_habits) {
         if (habit.id == id) {
             habit.name = newName;
+            habit.icon = newIcon;
+            habit.status = newStatus;
+
+            // Оновлюємо розклад
+            habit.frequency = frequency;
+            habit.intervalDays = intervalDays;
+            habit.dayOfMonth = dayOfMonth;
+            habit.repeatWeekly = repeatWeekly;
+
+            // Оновлюємо дати
+            habit.dates.clear();
+            for (const QVariant &v : dates) {
+                QDate d = QDate::fromString(v.toString(), Qt::ISODate);
+                if (d.isValid()) habit.dates.append(d);
+            }
+
+            // Оновлюємо дні тижня
+            habit.weekdays.clear();
+            for (const QVariant &v : weekdays) {
+                int w = v.toInt();
+                if (w >= 1 && w <= 7) habit.weekdays.append(w);
+            }
+
+            // Якщо користувач погодився скинути історію (бо змінив розклад)
+            if (clearHistory) {
+                habit.history.clear();
+                qDebug() << "HabitStore: History cleared for" << id;
+            }
+
             saveToFile();
             emit habitsChanged();
-            qDebug() << "HabitStore: Renamed habit" << id << "to" << newName;
             return;
         }
     }
-
-    qWarning() << "HabitStore: renameHabit - habit not found:" << id;
+    qWarning() << "HabitStore: updateHabitDetails - habit not found:" << id;
 }
-

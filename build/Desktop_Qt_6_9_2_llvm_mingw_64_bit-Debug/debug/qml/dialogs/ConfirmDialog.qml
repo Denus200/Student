@@ -9,9 +9,13 @@ Popup {
     focus: true
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
 
+    Theme { id: theme }
+
     property string titleText: "Підтвердження"
     property string messageText: ""
     property alias dontAskChecked: dontAskCheck.checked
+
+    property bool showDontAsk: true
 
     signal accepted()
     signal cancelled()
@@ -25,8 +29,8 @@ Popup {
 
     background: Rectangle {
         radius: 16
-        color: "#FFFFFF"
-        border.color: "#E0E0E0"
+        color: theme.card
+        border.color: theme.border
         border.width: 1
     }
 
@@ -40,7 +44,7 @@ Popup {
             text: root.titleText
             font.pixelSize: 18
             font.weight: Font.DemiBold
-            color: "#222222"
+            color: theme.textMain
             Layout.fillWidth: true
         }
 
@@ -48,7 +52,7 @@ Popup {
             text: root.messageText
             wrapMode: Text.WordWrap
             font.pixelSize: 14
-            color: "#555555"
+            color: theme.textSecondary
             Layout.fillWidth: true
         }
 
@@ -57,6 +61,16 @@ Popup {
             text: "Більше не питати"
             font.pixelSize: 13
             Layout.fillWidth: true
+
+            visible: root.showDontAsk
+
+            contentItem: Text {
+                text: dontAskCheck.text
+                font: dontAskCheck.font
+                color: theme.textMain
+                verticalAlignment: Text.AlignVCenter
+                leftPadding: dontAskCheck.indicator.width + dontAskCheck.spacing
+            }
         }
 
         RowLayout {
@@ -71,8 +85,8 @@ Popup {
 
                 background: Rectangle {
                     radius: 22
-                    color: "#F3F3F3"
-                    border.color: "#DDDDDD"
+                    color: theme.background
+                    border.color: theme.border
                     border.width: 1
                 }
 
@@ -81,7 +95,7 @@ Popup {
                     font.pixelSize: 14
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    color: "#333333"
+                    color: theme.textMain
                 }
 
                 onClicked: {
@@ -97,7 +111,7 @@ Popup {
 
                 background: Rectangle {
                     radius: 22
-                    color: "#FF3B30"
+                    color: theme.primary
                 }
 
                 contentItem: Text {
@@ -106,7 +120,7 @@ Popup {
                     font.weight: Font.DemiBold
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    color: "white"
+                    color: theme.primaryText
                 }
 
                 onClicked: {

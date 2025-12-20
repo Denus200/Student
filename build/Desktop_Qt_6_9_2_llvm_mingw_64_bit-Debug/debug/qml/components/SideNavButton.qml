@@ -11,7 +11,8 @@ Item {
     property string text: ""
     property string iconSource: ""
     property bool active: false
-    property color iconColor: "black"
+
+    property color iconColor: active ? theme.sidebarTextActive : theme.sidebarText
 
     signal clicked()
 
@@ -85,7 +86,6 @@ Item {
     transitions: [
         Transition {
             from: "*"; to: "*"
-
             ColorAnimation { target: background; property: "color"; duration: 200 }
             ColorAnimation { target: buttonText; property: "color"; duration: 200 }
         }

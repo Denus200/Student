@@ -5,6 +5,8 @@ import "components"
 import "components/bigComp/PageMain"
 import "components/bigComp/PageAllHab"
 import "components/bigComp/PageStatus"
+import "components/bigComp/PageSettings"
+import "components/bigComp/PageAbout"
 import "styles"
 import "dialogs"
 
@@ -21,6 +23,7 @@ ApplicationWindow {
     property int currentPage: 0
     property bool isUltraWide: width >= 1600
     property int currentYear: new Date().getFullYear()
+    property bool globalSkipConfirm: false
 
     ListModel {
         id: habitModel
@@ -31,6 +34,9 @@ ApplicationWindow {
         var arr = habitStore.habits
         for (var i = 0; i < arr.length; i++) {
             habitModel.append(arr[i])
+        }
+        if (rootWindow.window) {
+            rootWindow.window.setIcon(Qt.url("qrc:/icons/app_icon.ico"));
         }
     }
 
@@ -58,12 +64,14 @@ ApplicationWindow {
                 anchors.bottomMargin: 32
                 spacing: 24
 
-                Rectangle {
+                Image {
                     Layout.alignment: Qt.AlignHCenter
+                    source: "qrc:/icons/Logo64.svg"
                     width: 80
                     height: 80
-                    radius: width / 2
-                    color: theme.primary
+
+                    fillMode: Image.PreserveAspectFit
+                    smooth: true
                 }
 
                 PrimaryButton {
@@ -150,7 +158,6 @@ ApplicationWindow {
             clip: true
 
             property int topRowHeight: 380
-
             property var todayModel: []
             property int todayTotal: 0
             property int todayDone: 0
@@ -250,46 +257,13 @@ ApplicationWindow {
                     reloadHighlights: myDataRoot.reloadHighlights
                 }
 
-
-
-                //CARD 2: Цитата дня
-                Card {
+                // CARD 2: Цитата дня (НОВЫЙ КОМПОНЕНТ)
+                QuoteBlock {
                     Layout.row: 0
                     Layout.column: 1
-
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: myDataRoot.topRowHeight
-
                     appTheme: theme
-                    cornerRadius: 16
-                    padding: 24
-
-                    ColumnLayout {
-                    anchors.fill: parent
-                    spacing: 16
-
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        spacing: 4
-
-                        Text {
-                            text: "Цитата дня"
-                            font.pixelSize: 20
-                            font.weight: Font.DemiBold
-                            color: theme.textMain
-                        }
-                    }
-
-                    Text {
-                        text: "Мета — це напрямок, звичка — шлях. Йдеш не туди, де хочеш бути, а туди, що робиш щодня."
-                        font.pixelSize: 16
-                        color: theme.textSecondary
-                        wrapMode: Text.WordWrap
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                    }
+                    Layout.preferredHeight: myDataRoot.topRowHeight
                 }
-            }
 
                 //CARD 3: Завершено за тиждень
                 WeeklyBlock {
@@ -350,6 +324,8 @@ ApplicationWindow {
 
         AllHabitsPage {
             appTheme: theme
+            skipConfirm: rootWindow.globalSkipConfirm
+            onSkipConfirmChanged: rootWindow.globalSkipConfirm = skipConfirm
         }
     }
 
@@ -359,8 +335,8 @@ ApplicationWindow {
 
         PageStatus {
             appTheme: theme
-            store: habitStore        // C++ HabitStore из контекста
-            habitsModel: habitModel  // твой ListModel с привычками
+            store: habitStore
+            habitsModel: habitModel
             selectedYear: currentYear
         }
     }
@@ -370,13 +346,9 @@ ApplicationWindow {
     Component {
         id: settingsPage
 
-        Item {
-            Text {
-                anchors.centerIn: parent
-                text: "Тут буде сторінка 'Налаштування'"
-                font.pixelSize: 22
-                color: theme.textSecondary
-            }
+        PageSettings {
+            appTheme: theme
+            store: settingsStore
         }
     }
 
@@ -384,13 +356,8 @@ ApplicationWindow {
     Component {
         id: aboutPage
 
-        Item {
-            Text {
-                anchors.centerIn: parent
-                text: "Тут буде сторінка 'Про додаток'"
-                font.pixelSize: 22
-                color: theme.textSecondary
-            }
+        PageAbout {
+            appTheme: theme
         }
     }
 }

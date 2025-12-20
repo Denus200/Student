@@ -9,6 +9,8 @@ Popup {
     modal: true
     focus: true
 
+    Theme { id: theme }
+
     property var emojiList: [
            "🏃","🏋️","🚴","🧘‍♂️","📚","🎨",
            "💻","🎧","🎸","💰","🥗","🚰"
@@ -22,8 +24,8 @@ Popup {
 
     background: Rectangle {
         radius: 16
-        color: "#FFFFFF"
-        border.color: "#E0E0E0"
+        color: theme.card
+        border.color: theme.border
         border.width: 1
     }
 
@@ -48,66 +50,54 @@ Popup {
                 text: "Нова звичка"
                 font.pixelSize: 22
                 font.bold: true
+                color: theme.textMain
             }
 
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 4
-
-                Text {
-                    text: "Назва звички"
-                    font.pixelSize: 14
-                }
+                Text { text: "Назва звички"; font.pixelSize: 14; color: theme.textSecondary }
 
                 FormTextField {
                     id: habitNameField
                     Layout.fillWidth: true
                     placeholder: "Наприклад: Спорт"
+                    appTheme: theme
                 }
             }
 
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 4
+                Text { text: "Іконка (емодзі)"; font.pixelSize: 14; color: theme.textSecondary }
 
                 Text {
-                    text: "Іконка (емодзі)"
-                    font.pixelSize: 14
-                }
-
-                Text {
-                    text: root.selectedEmoji === ""
-                          ? "Нічого не обрано"
-                          : "Обрано: " + root.selectedEmoji
+                    text: root.selectedEmoji === "" ? "Нічого не обрано" : "Обрано: " + root.selectedEmoji
                     font.pixelSize: 12
-                    color: "#777777"
+                    color: theme.textSecondary
                 }
 
                 Flow {
                     id: emojiFlow
                     Layout.fillWidth: true
                     spacing: 6
-
                     Layout.preferredHeight: childrenRect.height
 
                     Repeater {
                         model: root.emojiList
-
                         Rectangle {
-                            width: 44
-                            height: 44
-                            radius: 10
+                            width: 44; height: 44; radius: 10
                             border.width: 2
-                            border.color: root.selectedEmoji === modelData ? "#FF3B30" : "#CCCCCC"
-                            color: root.selectedEmoji === modelData
-                                   ? "#FF3B30"
-                                   : (hoverArea.containsMouse ? "#F7F7F7" : "#FFFFFF")
+                            border.color: root.selectedEmoji === modelData ? theme.primary : theme.border
+
+                            color: root.selectedEmoji === modelData ? theme.primary
+                                   : (hoverArea.containsMouse ? theme.itemHoverBackground : theme.card)
 
                             Text {
                                 anchors.centerIn: parent
                                 text: modelData
                                 font.pixelSize: 22
-                                color: root.selectedEmoji === modelData ? "#FFFFFF" : "#333333"
+                                color: root.selectedEmoji === modelData ? theme.primaryText : theme.textMain
                             }
 
                             MouseArea {
@@ -125,38 +115,23 @@ Popup {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 4
-
-                Text {
-                    text: "Частота"
-                    font.pixelSize: 14
-                }
+                Text { text: "Частота"; font.pixelSize: 14; color: theme.textSecondary }
 
                 FormComboBox {
                     id: freqCombo
                     Layout.fillWidth: true
-                    model: [
-                        "Щоденно",
-                        "Щотижнево (кожні 7 днів)",
-                        "Щомісячно (кожного N числа)",
-                        "Вибрати дати"
-                    ]
+                    appTheme: theme
+                    model: ["Щоденно", "Щотижнево (кожні 7 днів)", "Щомісячно (кожного N числа)", "Вибрати дати"]
                 }
             }
 
             RowLayout {
                 visible: freqCombo.currentIndex === 2
                 spacing: 8
-
-                Text {
-                    text: "День місяця:"
-                    font.pixelSize: 14
-                }
-
+                Text { text: "День місяця:"; font.pixelSize: 14; color: theme.textMain }
                 SpinBox {
                     id: monthlyDaySpin
-                    from: 1
-                    to: 31
-                    value: 1
+                    from: 1; to: 31; value: 1
                 }
             }
 
@@ -169,18 +144,14 @@ Popup {
                     id: customDatePicker
                     Layout.fillWidth: true
                     height: 280
-
-                    onDatesChanged: function(list) {
-                        root.selectedDates = list
-                    }
+                    appTheme: theme
+                    onDatesChanged: function(list) { root.selectedDates = list }
                 }
 
                 Text {
-                    text: root.selectedDates.length === 0
-                          ? "Обрані дати: немає"
-                          : "Обрані дати: " + root.selectedDates.length + " днів"
+                    text: root.selectedDates.length === 0 ? "Обрані дати: немає" : "Обрані дати: " + root.selectedDates.length + " днів"
                     font.pixelSize: 12
-                    color: "#555555"
+                    color: theme.textSecondary
                     wrapMode: Text.WordWrap
                     Layout.fillWidth: true
                 }
@@ -188,26 +159,25 @@ Popup {
                 CheckBox {
                     id: repeatWeeklyCheck
                     text: "Повторювати щотижня (за днями тижня)"
+                    contentItem: Text {
+                        text: repeatWeeklyCheck.text
+                        color: theme.textMain
+                        font: repeatWeeklyCheck.font
+                        verticalAlignment: Text.AlignVCenter
+                        leftPadding: repeatWeeklyCheck.indicator.width + repeatWeeklyCheck.spacing
+                    }
                 }
             }
 
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 4
-
-                Text {
-                    text: "Тривалість"
-                    font.pixelSize: 14
-                }
-
+                Text { text: "Тривалість"; font.pixelSize: 14; color: theme.textSecondary }
                 FormComboBox {
                     id: durationCombo
                     Layout.fillWidth: true
-                    model: [
-                        "Без обмежень",
-                        "До кінця року",
-                        "Продовжувати без кінця"
-                    ]
+                    appTheme: theme
+                    model: ["Без обмежень", "До кінця року", "Продовжувати без кінця"]
                 }
             }
 
@@ -216,9 +186,7 @@ Popup {
                 Layout.alignment: Qt.AlignRight
                 spacing: 12
 
-                Item {
-                    Layout.fillWidth: true
-                }
+                Item { Layout.fillWidth: true }
 
                 PrimaryButton {
                     text: "Створити звичку"
@@ -235,21 +203,17 @@ Popup {
 
                     background: Rectangle {
                         radius: 22
-                        border.color: "#CCCCCC"
+                        border.color: theme.border
                         border.width: 1
-                        color: draftButton.pressed
-                               ? "#EEEEEE"
-                               : (draftButton.hovered ? "#F7F7F7" : "#FFFFFF")
+                        color: draftButton.pressed ? theme.border : (draftButton.hovered ? theme.itemHoverBackground : theme.card)
                     }
-
                     contentItem: Text {
                         text: draftButton.text
                         font.pixelSize: 14
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
-                        color: "#555555"
+                        color: theme.textSecondary
                     }
-
                     onClicked: root.submit("draft")
                 }
 
@@ -264,11 +228,8 @@ Popup {
                         radius: 22
                         border.color: "#FFB020"
                         border.width: 1
-                        color: archivedButton.pressed
-                               ? "#FFE8C2"
-                               : (archivedButton.hovered ? "#FFF4E0" : "#FFFFFF")
+                        color: archivedButton.pressed ? "#FFE8C2" : (archivedButton.hovered ? "#FFF4E0" : theme.card)
                     }
-
                     contentItem: Text {
                         text: archivedButton.text
                         font.pixelSize: 14
@@ -276,7 +237,6 @@ Popup {
                         verticalAlignment: Text.AlignVCenter
                         color: "#CC7A00"
                     }
-
                     onClicked: root.submit("archived")
                 }
 
@@ -289,21 +249,17 @@ Popup {
 
                     background: Rectangle {
                         radius: 22
-                        border.color: "#FF3B30"
+                        border.color: theme.primary
                         border.width: 1
-                        color: cancelButton.pressed
-                               ? "#FFE5E1"
-                               : (cancelButton.hovered ? "#FFF3F1" : "#FFFFFF")
+                        color: cancelButton.pressed ? theme.modeActiveBackground : (cancelButton.hovered ? theme.itemHoverBackground : theme.card)
                     }
-
                     contentItem: Text {
                         text: cancelButton.text
                         font.pixelSize: 14
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
-                        color: "#FF3B30"
+                        color: theme.primary
                     }
-
                     onClicked: root.close()
                 }
             }
@@ -328,13 +284,10 @@ Popup {
             console.log("Назва звички порожня")
             return
         }
-
-        if (!status || status === "")
-            status = "active"
+        if (!status || status === "") status = "active"
 
         var emoji = selectedEmoji
-        if (emoji === "")
-            emoji = "✅"
+        if (emoji === "") emoji = "✅"
 
         var freqKey = "daily"
         var intervalDays = 0
@@ -344,10 +297,8 @@ Popup {
         var repeatWeekly = false
 
         var durationKey = "none"
-        if (durationCombo.currentIndex === 1)
-            durationKey = "year_end"
-        else if (durationCombo.currentIndex === 2)
-            durationKey = "continuous"
+        if (durationCombo.currentIndex === 1) durationKey = "year_end"
+        else if (durationCombo.currentIndex === 2) durationKey = "continuous"
 
         if (freqCombo.currentIndex === 0) {
             freqKey = "daily"
@@ -367,9 +318,7 @@ Popup {
                 var used = {}
                 for (var i = 0; i < root.selectedDates.length; ++i) {
                     var parts = root.selectedDates[i].split("-")
-                    var d = new Date(parseInt(parts[0]),
-                                     parseInt(parts[1]) - 1,
-                                     parseInt(parts[2]))
+                    var d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]))
                     var jsDay = d.getDay()
                     var w = jsDay === 0 ? 7 : jsDay
                     if (!used[w]) {
@@ -381,18 +330,9 @@ Popup {
         }
 
         habitStore.addHabit(
-                    name,
-                    emoji,
-                    freqKey,
-                    intervalDays,
-                    dayOfMonth,
-                    datesList,
-                    repeatWeekly,
-                    weekdaysList,
-                    durationKey,
-                    status
+                    name, emoji, freqKey, intervalDays, dayOfMonth,
+                    datesList, repeatWeekly, weekdaysList, durationKey, status
         )
-
         root.close()
         resetForm()
     }

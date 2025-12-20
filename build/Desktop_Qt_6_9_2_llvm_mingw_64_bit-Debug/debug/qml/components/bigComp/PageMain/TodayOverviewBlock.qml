@@ -7,7 +7,6 @@ import "../.."
 Card {
     id: root
 
-    property alias appTheme: root.appTheme
     property var store
 
     property var todayModel: []
@@ -21,7 +20,6 @@ Card {
 
     property string dateIso: Qt.formatDate(new Date(), "yyyy-MM-dd")
 
-    appTheme: root.appTheme
     cornerRadius: 16
     padding: 24
 
@@ -35,12 +33,12 @@ Card {
                 text: "Вітаю вас"
                 font.pixelSize: 20
                 font.weight: Font.DemiBold
-                color: root.appTheme.textMain
+                color: root.appTheme ? root.appTheme.textMain : "#000"
             }
             Text {
                 text: "Ваші сьогоднішні цілі"
                 font.pixelSize: 16
-                color: root.appTheme.textSecondary
+                color: root.appTheme ? root.appTheme.textSecondary : "#555"
             }
         }
 
@@ -49,7 +47,7 @@ Card {
             Layout.topMargin: 32
             Layout.preferredHeight: 12
             radius: 6
-            color: "#E5E5E5"
+            color: root.appTheme.border // было #E5E5E5
 
             Rectangle {
                 id: progressFill
@@ -59,6 +57,7 @@ Card {
                 radius: 6
                 width: parent.width * (root.todayTotal > 0 ? root.todayDone / root.todayTotal : 0)
 
+                Behavior on width { NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
 
                 gradient: Gradient {
                     GradientStop { position: 0.0; color: "#F44336" }
@@ -72,12 +71,13 @@ Card {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
+            appTheme: root.appTheme
+
             habits: root.todayModel
             dateIso: root.dateIso
 
             onItemToggled: function(id, done) {
                 root.store.setDone(id, root.dateIso, done)
-
                 root.reloadToday()
                 root.reloadWeekly()
                 root.reloadGraph()

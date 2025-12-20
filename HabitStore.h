@@ -79,7 +79,17 @@ public:
 
     Q_INVOKABLE void setStatus(const QString &id, const QString &status);
 
-    Q_INVOKABLE void renameHabit(const QString &id, const QString &newName);
+    Q_INVOKABLE void updateHabitDetails(const QString &id,
+                                        const QString &newName,
+                                        const QString &newIcon,
+                                        const QString &newStatus,
+                                        const QString &frequency,
+                                        int intervalDays,
+                                        int dayOfMonth,
+                                        const QVariantList &dates,
+                                        bool repeatWeekly,
+                                        const QVariantList &weekdays,
+                                        bool clearHistory);
 
 signals:
     void habitsChanged();

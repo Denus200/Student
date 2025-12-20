@@ -16,23 +16,15 @@ ScrollView {
     property int selectedYear: 2025
     property var habitStore
 
-    // ВАЖНО: При изменении стора обновляем данные
     onHabitStoreChanged: reloadData()
 
-    // Локальный массив данных
     property var rawHabits: []
 
-    // Константы состояний
     readonly property int stateDone: 2
     readonly property int stateMissed: 3
 
     ScrollBar.vertical.policy: ScrollBar.AsNeeded
 
-    // === АДАПТИВНОСТЬ: СЧИТАЕМ КОЛОНКИ ===
-    // > 1600 -> 4
-    // 1200 - 1600 -> 3
-    // 800 - 1200 -> 2
-    // < 800 -> 1
     property int gridColumns: {
         if (root.width >= 1400) return 4
         if (root.width >= 1200) return 3
@@ -40,7 +32,6 @@ ScrollView {
         return 1
     }
 
-    // === 1. ЗАГРУЗКА ДАННЫХ ===
     function reloadData() {
         if (habitStore && habitStore.habits) {
             rawHabits = habitStore.habits
@@ -57,7 +48,6 @@ ScrollView {
         function onHabitsChanged() { reloadData() }
     }
 
-    // === 2. ФИЛЬТРАЦИЯ ===
     function getHabitsByStatus(status) {
         var list = []
         if (!rawHabits) return list
@@ -70,7 +60,6 @@ ScrollView {
         return list
     }
 
-    // === 3. ШАБЛОН КАРТОЧКИ ===
     Component {
         id: cardDelegate
 
@@ -82,19 +71,16 @@ ScrollView {
             property string habitName: habit.name
             property string habitIcon: habit.icon
 
-            // === ФОРМУЛА ШИРИНЫ ===
-            // (Ширина родителя - (отступы * (кол-во колонок - 1))) / кол-во колонок
             property int spacing: 16
             width: (parent.width - (spacing * (root.gridColumns - 1))) / root.gridColumns
 
             height: 120
             radius: 16
 
-            color: "#F3F3F3"
-            border.color: "#E0E0E0"
+            color: appTheme ? appTheme.card : "#FFFFFF"
+            border.color: appTheme ? appTheme.border : "#E0E0E0"
             border.width: 1
 
-            // --- ЛОГИКА ---
             property int planned: {
                 if (!root.habitStore || !habitId) return 0
                 var store = root.habitStore
@@ -137,9 +123,13 @@ ScrollView {
             }
 
             property int progress: planned > 0 ? Math.round(doneCount / planned * 100) : 0
-            property color progressColor: progress <= 25 ? "#FF3B30" : (progress <= 75 ? "#FFCC00" : "#4CD964")
 
-            // UI Внутри карточки
+            property color progressColor: {
+                if (progress <= 25) return appTheme ? appTheme.primary : "#FF3B30"
+                if (progress <= 75) return "#FFCC00"
+                return appTheme ? appTheme.primaryCheck : "#4CD964"
+            }
+
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 16
@@ -152,6 +142,7 @@ ScrollView {
                         text: habitIcon
                         font.pixelSize: 26
                         visible: habitIcon !== ""
+                        color: appTheme ? appTheme.textMain : "#000"
                     }
                     Text {
                         text: habitName
@@ -172,51 +163,67 @@ ScrollView {
                             source: "../../../icons/Edit Icon.svg"
                             width: 18; height: 18
                             fillMode: Image.PreserveAspectFit
+                            opacity: 0.5
                         }
                     }
                 }
 
                 Rectangle {
                     Layout.fillWidth: true; height: 12; radius: 6
-                    color: "#FFFFFF"; border.color: "#E0E0E0"; border.width: 1
+                    color: appTheme ? appTheme.modeInactiveBorder : "#F0F0F0"
+                    border.width: 0
+
                     Rectangle {
                         width: parent.width * (progress / 100)
-                        height: parent.height; radius: 6; color: progressColor
+                        height: parent.height; radius: 6;
+                        color: progressColor
                         Behavior on width { NumberAnimation { duration: 500 } }
                     }
                 }
 
                 RowLayout {
                     Layout.fillWidth: true
-                    Text { text: "0%"; font.pixelSize: 12; color: "#888" }
+                    Text {
+                        text: "0%";
+                        font.pixelSize: 12;
+                        color: appTheme ? appTheme.textSecondary : "#888"
+                    }
                     Item { Layout.fillWidth: true }
-                    Text { text: progress + "%"; font.pixelSize: 12; font.bold: true; color: "#888" }
+                    Text {
+                        text: progress + "%";
+                        font.pixelSize: 12;
+                        font.bold: true;
+                        color: appTheme ? appTheme.textSecondary : "#888"
+                    }
                     Item { Layout.fillWidth: true }
-                    Text { text: "100%"; font.pixelSize: 12; color: "#888" }
+                    Text {
+                        text: "100%";
+                        font.pixelSize: 12;
+                        color: appTheme ? appTheme.textSecondary : "#888"
+                    }
                 }
             }
         }
     }
 
-    // === 4. СПИСОК СЕКЦИЙ ===
     ColumnLayout {
         width: root.width
         spacing: 32
 
-        // --- АКТИВНЫЕ ---
+        component SectionHeader: Text {
+            font.pixelSize: 22
+            font.bold: true
+            color: appTheme ? appTheme.textMain : "#000"
+            Layout.leftMargin: 4
+        }
+
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 16
             property var sectionData: getHabitsByStatus("active")
             visible: sectionData.length > 0
 
-            Text {
-                text: "Активні звички"
-                font.pixelSize: 22
-                font.bold: true
-                color: appTheme ? appTheme.textMain : "#000"
-                Layout.leftMargin: 4
-            }
+            SectionHeader { text: "Активні звички" }
             Flow {
                 Layout.fillWidth: true
                 spacing: 16
@@ -224,20 +231,13 @@ ScrollView {
             }
         }
 
-        // --- ПРИЗУПИНЕНІ ---
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 16
             property var sectionData: getHabitsByStatus("paused")
             visible: sectionData.length > 0
 
-            Text {
-                text: "Призупинені звички"
-                font.pixelSize: 22
-                font.bold: true
-                color: appTheme ? appTheme.textMain : "#000"
-                Layout.leftMargin: 4
-            }
+            SectionHeader { text: "Призупинені звички" }
             Flow {
                 Layout.fillWidth: true
                 spacing: 16
@@ -245,20 +245,13 @@ ScrollView {
             }
         }
 
-        // --- ЧЕРНЕТКА ---
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 16
             property var sectionData: getHabitsByStatus("draft")
             visible: sectionData.length > 0
 
-            Text {
-                text: "Чернетка"
-                font.pixelSize: 22
-                font.bold: true
-                color: appTheme ? appTheme.textMain : "#000"
-                Layout.leftMargin: 4
-            }
+            SectionHeader { text: "Чернетка" }
             Flow {
                 Layout.fillWidth: true
                 spacing: 16
@@ -266,20 +259,13 @@ ScrollView {
             }
         }
 
-        // --- АРХІВ ---
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 16
             property var sectionData: getHabitsByStatus("archived")
             visible: sectionData.length > 0
 
-            Text {
-                text: "Архів"
-                font.pixelSize: 22
-                font.bold: true
-                color: appTheme ? appTheme.textMain : "#000"
-                Layout.leftMargin: 4
-            }
+            SectionHeader { text: "Архів" }
             Flow {
                 Layout.fillWidth: true
                 spacing: 16
